@@ -1,70 +1,146 @@
-# Getting Started with Create React App
+# Image Carousel using React
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## AIM
 
-## Available Scripts
+To create an Image Carousel application using React with Previous and Next navigation buttons and automatic image rotation.
 
-In the project directory, you can run:
+## DESCRIPTION
 
-### `npm start`
+This project demonstrates an Image Carousel developed using React. It allows users to navigate through multiple images using Previous and Next buttons. The images also change automatically at regular intervals.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## CONCEPTS USED
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- React Components
+- useState Hook
+- useEffect Hook
+- Event Handling
+- setInterval()
+- clearInterval()
 
-### `npm test`
+## FEATURES
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- Displays multiple images.
+- Previous button to view the previous image.
+- Next button to view the next image.
+- Automatically changes images every 3 seconds.
+- Circular navigation between images.
 
-### `npm run build`
+## PROGRAM 
+App.js
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+import React from 'react';
+import Carousel from './Carousel';
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+function App() {
+  return (
+    <div>
+      <Carousel />
+    </div>
+  );
+}
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+export default App;
 
-### `npm run eject`
+```
+Carousel.js
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+import React, { useState, useEffect } from 'react';
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+function Carousel() {
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+  // List of images
+  const images = [
+    "https://picsum.photos/id/1015/600/300",
+    "https://picsum.photos/id/1016/600/300",
+    "https://picsum.photos/id/1018/600/300",
+    "https://picsum.photos/id/1020/600/300"
+  ];
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+  // State to store the current image index
+  const [currentIndex, setCurrentIndex] = useState(0);
 
-## Learn More
+  // Function to display the next image
+  const nextImage = () => {
+    setCurrentIndex((currentIndex + 1) % images.length);
+  };
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+  // Function to display the previous image
+  const prevImage = () => {
+    setCurrentIndex(
+      (currentIndex - 1 + images.length) % images.length
+    );
+  };
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+  // Automatic image rotation
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentIndex(prevIndex =>
+        (prevIndex + 1) % images.length
+      );
+    }, 3000);
 
-### Code Splitting
+    // Clear interval when component is removed
+    return () => clearInterval(interval);
+  }, [images.length]);
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+  return (
+    <div>
+      <h2>Image Carousel</h2>
 
-### Analyzing the Bundle Size
+      <img
+        src={images[currentIndex]}
+        alt="Carousel"
+        width="600"
+        height="300"
+      />
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+      <br /><br />
 
-### Making a Progressive Web App
+      <button onClick={prevImage}>Previous</button>
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+      <button onClick={nextImage}>Next</button>
+    </div>
+  );
+}
 
-### Advanced Configuration
+export default Carousel;
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
 
-### Deployment
+```
+## OUTPUT
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+![alt text](image.png)
 
-### `npm run build` fails to minify
+## HOW TO RUN
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+1. Clone this repository:
+
+   ```bash
+   git clone https://github.com/YOUR-USERNAME/Image-Carousel-React.git
+   ```
+
+2. Navigate to the project folder:
+
+   ```bash
+   cd Image-Carousel-React
+   ```
+
+3. Install the dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the application:
+
+   ```bash
+   npm start
+   ```
+
+5. Open `http://localhost:3000` in your browser.
+
+## RESULT
+
+Thus, an Image Carousel application using React was successfully developed and executed with Previous, Next, and automatic image navigation features.
