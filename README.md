@@ -1,4 +1,4 @@
-# Image Carousel using React
+# Image Carousel using React.
 
 ## AIM
 
